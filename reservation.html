@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderVista | Reserve &amp; Pay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">WanderVista</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">Menu</button>
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="reservation.html" class="nav-pill active">Reserve</a>
+        <a href="login.html">Log In</a>
+        <a href="signup.html">Sign Up</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Toggle Theme</button>
+    </div>
+  </header>
+
+  <main class="section reservation-page">
+    <div class="container">
+      <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Reserve &amp; Pay</span>
+      </nav>
+
+      <header class="page-intro reveal">
+        <h1 class="page-title">Reservation &amp; payment</h1>
+        <p class="page-lead">
+          Lock in dates, travelers, and preferences. Payment details below are for <strong>frontend demonstration only</strong>
+          — no card data is transmitted to a real gateway in this classroom project.
+        </p>
+      </header>
+
+      <div class="reservation-layout">
+        <aside class="section-sm price-summary reveal reveal-delay-1" aria-label="Booking snapshot">
+          <h2 class="h-aside">Included in most packages</h2>
+          <ul class="checklist">
+            <li>Dedicated itinerary designer &amp; revisions</li>
+            <li>24/7 messaging with our operations desk</li>
+            <li>Emergency rerouting assistance</li>
+            <li>Digital voucher wallet (PDF + Apple Wallet)</li>
+            <li>Carbon footprint estimate + optional offsets</li>
+          </ul>
+          <h3 class="h-aside h-aside--sm">Popular add-ons</h3>
+          <table class="dense-table">
+            <thead>
+              <tr><th>Add-on</th><th>From</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Private airport fast-track</td><td>$45</td></tr>
+              <tr><td>Family gear bundle (stroller, car seat)</td><td>$29 / day</td></tr>
+              <tr><td>Professional trip photographer (4h)</td><td>$189</td></tr>
+              <tr><td>Premium lounge passes (pair)</td><td>$96</td></tr>
+              <tr><td>Translation SIM/eSIM bundle</td><td>$38</td></tr>
+            </tbody>
+          </table>
+          <p class="muted-note">Taxes vary by departure country. Final invoice itemizes every line before charge.</p>
+        </aside>
+
+        <section class="section-sm reservation-form-card reveal reveal-delay-2">
+          <h2 class="h-form">Trip details</h2>
+          <form id="reservationForm" class="stack-form" novalidate>
+            <div class="field-row">
+              <div>
+                <label for="resPackage">Package</label>
+                <select id="resPackage" name="package" required>
+                  <option value="">Select a package</option>
+                  <option value="beach">Beach Escape — Bali &amp; Islands</option>
+                  <option value="city">City Discovery — Rome Deep Dive</option>
+                  <option value="mountain">Mountain Trek — Patagonia Lodge Circuit</option>
+                  <option value="custom">Custom itinerary (consultation call)</option>
+                </select>
+              </div>
+              <div>
+                <label for="resTier">Tier</label>
+                <select id="resTier" name="tier" required>
+                  <option value="">Choose tier</option>
+                  <option value="essential">Essential</option>
+                  <option value="comfort">Comfort</option>
+                  <option value="premier">Premier</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div>
+                <label for="resStart">Start date</label>
+                <input id="resStart" name="start" type="date" required>
+              </div>
+              <div>
+                <label for="resEnd">End date</label>
+                <input id="resEnd" name="end" type="date" required>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div>
+                <label for="resAdults">Adults</label>
+                <input id="resAdults" name="adults" type="number" min="1" max="12" value="2" required>
+              </div>
+              <div>
+                <label for="resChildren">Children</label>
+                <input id="resChildren" name="children" type="number" min="0" max="10" value="0">
+              </div>
+            </div>
+
+            <label for="resNotes">Special requests (allergies, mobility, celebrations)</label>
+            <textarea id="resNotes" name="notes" rows="4" minlength="10" placeholder="Share flight preferences, dietary needs, or surprises you're planning."></textarea>
+
+            <h2 class="h-form">Lead traveler</h2>
+            <div class="field-row">
+              <div>
+                <label for="resFirst">First name</label>
+                <input id="resFirst" name="first" type="text" autocomplete="given-name" required minlength="2">
+              </div>
+              <div>
+                <label for="resLast">Last name</label>
+                <input id="resLast" name="last" type="text" autocomplete="family-name" required minlength="2">
+              </div>
+            </div>
+
+            <label for="resEmail">Email</label>
+            <input id="resEmail" name="email" type="email" autocomplete="email" required>
+
+            <label for="resPhone">Phone (digits only, 10–15)</label>
+            <input id="resPhone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10,15}" required>
+
+            <h2 class="h-form">Payment (demo)</h2>
+            <p class="demo-banner">Demo mode: use card <code>4242 4242 4242 4242</code> with any future expiry and any 3-digit CVC.</p>
+
+            <label for="resCardName">Name on card</label>
+            <input id="resCardName" name="cardName" type="text" autocomplete="cc-name" required minlength="3">
+
+            <label for="resCard">Card number</label>
+            <input id="resCard" name="card" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="4242 4242 4242 4242" required>
+
+            <div class="field-row">
+              <div>
+                <label for="resExpiry">Expiry (MM/YY)</label>
+                <input id="resExpiry" name="expiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="08/28" maxlength="5" required>
+              </div>
+              <div>
+                <label for="resCvc">CVC</label>
+                <input id="resCvc" name="cvc" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" required>
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="resTerms" name="terms" type="checkbox" required>
+              <span>I agree to the cancellation policy &amp; authorize a hold for the estimated deposit.</span>
+            </label>
+
+            <button type="submit" class="btn btn--shine btn--wide">Submit reservation request</button>
+            <p id="reservationMessage" class="form-message" role="status"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 WanderVista. All rights reserved.</p>
+      <a href="contact.html">Need human help?</a>
+    </div>
+  </footer>
+</body>
+</html>

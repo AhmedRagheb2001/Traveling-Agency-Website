@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderVista | Log In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body class="auth-body">
+  <header class="site-header site-header--minimal">
+    <div class="container nav-wrapper nav-wrapper--simple">
+      <a href="index.html" class="logo">WanderVista</a>
+      <div class="nav-end">
+        <a href="signup.html" class="link-muted">Create account</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <div class="auth-grid">
+      <section class="auth-hero reveal">
+        <p class="auth-kicker">Member access</p>
+        <h1 class="auth-display">Welcome back, explorer.</h1>
+        <p class="auth-lede">
+          Review itineraries, download vouchers, and chat with your planner. This demo login validates inputs only —
+          no accounts are stored server-side.
+        </p>
+        <ul class="auth-highlights">
+          <li>Encrypted session simulation in the browser</li>
+          <li>One-click access to upcoming departure packets</li>
+          <li>Saved traveler profiles for repeat bookings</li>
+        </ul>
+      </section>
+
+      <section class="auth-panel reveal reveal-delay-1" aria-labelledby="loginHeading">
+        <div class="auth-panel-inner auth-animate-in">
+          <h2 id="loginHeading" class="auth-heading">Log in</h2>
+          <p class="auth-microcopy">Use any email format and a password with at least 8 characters.</p>
+
+          <form id="loginForm" class="auth-form" novalidate autocomplete="on">
+            <div class="auth-field auth-field--stagger" style="--stagger: 1">
+              <label for="loginEmail">Email</label>
+              <input id="loginEmail" name="email" type="email" autocomplete="username" required placeholder="you@example.com">
+            </div>
+            <div class="auth-field auth-field--stagger" style="--stagger: 2">
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="••••••••">
+            </div>
+            <label class="checkbox-row auth-field auth-field--stagger" style="--stagger: 3">
+              <input id="loginRemember" name="remember" type="checkbox">
+              <span>Keep me signed in on this device</span>
+            </label>
+            <button type="submit" class="btn btn--shine btn--wide auth-field auth-field--stagger" style="--stagger: 4">Continue</button>
+            <p id="loginMessage" class="form-message auth-field auth-field--stagger" style="--stagger: 5" role="status"></p>
+          </form>
+
+          <p class="auth-switch">
+            New here?
+            <a href="signup.html" class="auth-link">Create your WanderVista profile</a>
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--auth">
+    <div class="container footer-content">
+      <p>&copy; 2026 WanderVista · Classroom frontend demo</p>
+      <a href="contact.html">Support</a>
+    </div>
+  </footer>
+</body>
+</html>

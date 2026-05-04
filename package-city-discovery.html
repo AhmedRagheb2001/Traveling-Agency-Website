@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderVista | City Discovery — Rome Deep Dive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">WanderVista</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">Menu</button>
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="reservation.html" class="nav-pill">Reserve</a>
+        <a href="login.html">Log In</a>
+        <a href="signup.html">Sign Up</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Toggle Theme</button>
+    </div>
+  </header>
+
+  <main class="section package-detail">
+    <div class="container">
+      <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span aria-hidden="true">/</span>
+        <a href="services.html">Services</a><span aria-hidden="true">/</span>
+        <span>City Discovery</span>
+      </nav>
+
+      <header class="package-hero reveal">
+        <p class="package-tag">Urban immersion · Italy</p>
+        <h1 class="package-title">City Discovery — Rome Deep Dive</h1>
+        <p class="package-subtitle">
+          Five-night historian-led exploration weaving Ancient Rome, Baroque piazzas, and modern Testaccio food halls with optional day trips.
+        </p>
+        <div class="package-meta">
+          <span><strong>Duration:</strong> 5 nights / 6 days</span>
+          <span><strong>Ideal months:</strong> Mar–Jun &amp; Sept–Nov</span>
+          <span><strong>Pace:</strong> Moderate · museum mornings + free afternoons</span>
+        </div>
+        <div class="package-cta-row">
+          <a class="btn btn--shine" href="reservation.html?package=city">Start reservation</a>
+          <a class="btn btn--ghost" href="services.html">Compare packages</a>
+        </div>
+      </header>
+
+      <section class="section-sm reveal">
+        <h2>Signature moments</h2>
+        <ul class="rich-list columns-2">
+          <li>After-hours Colosseum underground tour with archaeologist guide.</li>
+          <li>Vatican Museums keymaster route + St. Peter’s dome climb timing.</li>
+          <li>Testaccio market grazing trail with sommelier-selected Lazio wines.</li>
+          <li>Golf cart sunset sweep through Gianicolo viewpoints.</li>
+          <li>Private workshop: fresco pigment grinding &amp; mosaic mini-tile.</li>
+          <li>Optional day trip: Ostia Antica or Tivoli Villas express train.</li>
+        </ul>
+      </section>
+
+      <section class="section-sm reveal">
+        <h2>Itinerary skeleton</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Day</th><th>Focus</th><th>Experiences</th><th>Evening</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Arrival</td><td>Concierge meet, luggage to hotel, espresso crawl</td><td>Trastevere stroll</td></tr>
+              <tr><td>2</td><td>Ancient core</td><td>Forums, Palatine Hill, Colosseum immersive</td><td>Chef’s cucina romana</td></tr>
+              <tr><td>3</td><td>Vatican</td><td>Museums, Sistine focus block, dome climb</td><td>Aperitivo along Tiber</td></tr>
+              <tr><td>4</td><td>Baroque Rome</td><td>Trevi timing strategy, Spanish Steps, Borghese Gallery</td><td>Opera or jazz optional</td></tr>
+              <tr><td>5</td><td>Local pulse</td><td>Testaccio market, contemporary MACRO museum</td><td>Farewell rooftop dinner</td></tr>
+              <tr><td>6</td><td>Departure</td><td>Flexible Vatican postal museum add-on</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="two-column section-sm reveal">
+        <div class="section-sm">
+          <h2>Inclusions</h2>
+          <ul class="checklist">
+            <li>Boutique hotels within 15-minute walk of key districts.</li>
+            <li>Daily breakfast + three multi-course dinners.</li>
+            <li>Skip-the-line bundles &amp; radio headsets for groups up to 10.</li>
+            <li>Roma Pass coordination + transit tap cards preloaded.</li>
+            <li>Dedicated chat channel with city manager 08:00–22:00.</li>
+          </ul>
+        </div>
+        <div class="section-sm">
+          <h2>Add-ons travelers love</h2>
+          <ol class="rich-list">
+            <li>Hands-on pasta lab inside historic palazzo kitchen.</li>
+            <li>Fashion district atelier visit with tailor measuring session.</li>
+            <li>Night photography ride-along with professional instructor.</li>
+            <li>Family mythology scavenger hunt with prizes.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section-sm reveal">
+        <h2>Pricing snapshot (USD, per person)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tier</th><th>Stay style</th><th>Guided blocks</th><th>From</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Essential</td><td>4★ lifestyle hotels</td><td>Core monuments + Vatican day</td><td>$1,320</td></tr>
+              <tr><td>Comfort</td><td>Rooftop boutique picks</td><td>All Essential + evening food labs</td><td>$1,780</td></tr>
+              <tr><td>Premier</td><td>Historic palazzo suites</td><td>Private guides &amp; sedan transfers</td><td>$2,460</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted-note">City taxes &amp; gratuities pooled transparently; invoices issued in EUR with FX lock option.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 WanderVista. All rights reserved.</p>
+      <a href="contact.html">Ask a planner</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderVista | Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">WanderVista</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">Menu</button>
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="reservation.html" class="nav-pill">Reserve</a>
+        <a href="login.html">Log In</a>
+        <a href="signup.html">Sign Up</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Toggle Theme</button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="reveal">Travel Gallery</h1>
+      <p class="reveal reveal-delay-1">
+        Six hero frames our planners rotate on lobby displays — each caption maps to a live itinerary archetype you can book today.
+      </p>
+
+      <section class="slider reveal reveal-delay-2" id="gallerySlider">
+        <div class="slider-viewport">
+          <figure class="slide active">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="Tropical beach with clear water" loading="lazy">
+            <figcaption class="slide-caption">Nusa Penida · Beach Escape tier Comfort</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=1200&q=80" alt="Venice canals and buildings" loading="lazy">
+            <figcaption class="slide-caption">Venice lagoon · City Discovery extension module</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=1200&q=80" alt="Mountain landscape with clouds" loading="lazy">
+            <figcaption class="slide-caption">Patagonia spine · Mountain Trek premier lodges</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80" alt="Sunrise over mountain valley" loading="lazy">
+            <figcaption class="slide-caption">Dolomites ridgeline · Photography pacing add-on</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=1200&q=80" alt="Northern lights over snowy cabin" loading="lazy">
+            <figcaption class="slide-caption">Tromsø aurora camp · Nordic Winter Sprint</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=80" alt="Desert dunes at sunset" loading="lazy">
+            <figcaption class="slide-caption">Empty Quarter dunes · UAE incentive retreat</figcaption>
+          </figure>
+        </div>
+        <div class="slider-toolbar">
+          <div class="slider-controls">
+            <button type="button" id="prevSlide" aria-label="Previous image">Prev</button>
+            <button type="button" id="nextSlide" aria-label="Next image">Next</button>
+          </div>
+          <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Gallery slides"></div>
+        </div>
+      </section>
+
+      <section class="section-sm reveal">
+        <h2>Shot list metadata</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Slide</th>
+                <th>Photographer credit</th>
+                <th>Linked itinerary</th>
+                <th>Ideal traveler</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>01</td><td>Unsplash Community</td><td>Beach Escape</td><td>Families needing downtime</td></tr>
+              <tr><td>02</td><td>Unsplash Community</td><td>Mediterranean hop</td><td>Art history buffs</td></tr>
+              <tr><td>03</td><td>Unsplash Community</td><td>Mountain Trek</td><td>Active couples</td></tr>
+              <tr><td>04</td><td>Unsplash Community</td><td>Alps sunrise sprint</td><td>Trail photographers</td></tr>
+              <tr><td>05</td><td>Unsplash Community</td><td>Nordic aurora</td><td>Anniversary trips</td></tr>
+              <tr><td>06</td><td>Unsplash Community</td><td>Desert incentives</td><td>Corporate pods</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 WanderVista. All rights reserved.</p>
+      <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Photo Credits</a>
+    </div>
+  </footer>
+</body>
+</html>

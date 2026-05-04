@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderVista | Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body class="auth-body">
+  <header class="site-header site-header--minimal">
+    <div class="container nav-wrapper nav-wrapper--simple">
+      <a href="index.html" class="logo">WanderVista</a>
+      <div class="nav-end">
+        <a href="login.html" class="link-muted">Log in instead</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-shell auth-shell--tall">
+    <div class="auth-grid auth-grid--signup">
+      <section class="auth-hero reveal">
+        <p class="auth-kicker">Join the collective</p>
+        <h1 class="auth-display">Plan smarter trips together.</h1>
+        <p class="auth-lede">
+          Members unlock saved passports, wishlists, lightning-fast rebooking tools, and planners matched to your travel style.
+        </p>
+        <div class="stat-chips">
+          <div class="stat-chip"><strong>48</strong><span>regions curated</span></div>
+          <div class="stat-chip"><strong>18</strong><span>specialists online daily</span></div>
+          <div class="stat-chip"><strong>4.9★</strong><span>avg post-trip score</span></div>
+        </div>
+      </section>
+
+      <section class="auth-panel reveal reveal-delay-1" aria-labelledby="signupHeading">
+        <div class="auth-panel-inner auth-animate-in auth-animate-in--slow">
+          <h2 id="signupHeading" class="auth-heading">Create account</h2>
+          <p class="auth-microcopy">Typography-first layout keeps fields calm. Password must include letters &amp; numbers.</p>
+
+          <form id="signupForm" class="auth-form" novalidate autocomplete="on">
+            <div class="auth-field auth-field--stagger" style="--stagger: 1">
+              <label for="signupName">Full name</label>
+              <input id="signupName" name="name" type="text" autocomplete="name" required minlength="3" placeholder="Alex Rivera">
+            </div>
+            <div class="auth-field auth-field--stagger" style="--stagger: 2">
+              <label for="signupEmail">Email</label>
+              <input id="signupEmail" name="email" type="email" autocomplete="email" required placeholder="alex@example.com">
+            </div>
+            <div class="auth-field auth-field--stagger" style="--stagger: 3">
+              <label for="signupPassword">Password</label>
+              <input id="signupPassword" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+              <p class="field-hint">Mix uppercase, lowercase, and numerals for demo validation.</p>
+            </div>
+            <div class="auth-field auth-field--stagger" style="--stagger: 4">
+              <label for="signupPassword2">Confirm password</label>
+              <input id="signupPassword2" name="password2" type="password" autocomplete="new-password" required minlength="8" placeholder="Repeat password">
+            </div>
+            <label class="checkbox-row auth-field auth-field--stagger" style="--stagger: 5">
+              <input id="signupTerms" name="terms" type="checkbox" required>
+              <span>I agree to the Terms &amp; Privacy policy (demo).</span>
+            </label>
+            <button type="submit" class="btn btn--shine btn--wide auth-field auth-field--stagger" style="--stagger: 6">Create account</button>
+            <p id="signupMessage" class="form-message auth-field auth-field--stagger" style="--stagger: 7" role="status"></p>
+          </form>
+
+          <p class="auth-switch">
+            Already traveling with us?
+            <a href="login.html" class="auth-link">Log in to your dashboard</a>
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer--auth">
+    <div class="container footer-content">
+      <p>&copy; 2026 WanderVista · Classroom frontend demo</p>
+      <a href="contact.html">Questions before signing up?</a>
+    </div>
+  </footer>
+</body>
+</html>
