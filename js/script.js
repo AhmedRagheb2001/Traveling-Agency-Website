@@ -6,6 +6,63 @@ const menuToggle = document.getElementById("menuToggle");
 const siteNav = document.getElementById("siteNav");
 const siteHeader = document.querySelector(".site-header");
 
+const AUTH_STORAGE_KEY = "wandervistaAuth";
+const PUBLIC_PAGES = new Set(["signup.html", "login.html"]);
+
+function getCurrentPage() {
+  const path = window.location.pathname.split("/").pop();
+  return path || "index.html";
+}
+
+function getAuthState() {
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) {
+      return null;
+    }
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.email || !parsed.token) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function isAuthenticated() {
+  return Boolean(getAuthState());
+}
+
+function setAuthState(email) {
+  localStorage.setItem(
+    AUTH_STORAGE_KEY,
+    JSON.stringify({
+      email,
+      token: `wv-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+    })
+  );
+}
+
+function clearAuthState() {
+  localStorage.removeItem(AUTH_STORAGE_KEY);
+}
+
+function initAuthGate() {
+  const currentPage = getCurrentPage();
+  const authenticated = isAuthenticated();
+  const isPublicPage = PUBLIC_PAGES.has(currentPage);
+
+  if (!authenticated && !isPublicPage) {
+    window.location.replace("signup.html");
+    return;
+  }
+
+  if (authenticated && isPublicPage) {
+    window.location.replace("index.html");
+  }
+}
+
 if (localStorage.getItem("theme") === "dark") {
   body.classList.add("dark");
 }
@@ -288,9 +345,15 @@ function initTestimonials() {
   mount.innerHTML = data.testimonials
     .map((item) => {
       const rating = Number(item.rating) || 5;
+      const avatarUrl =
+        item.avatar ||
+        `https://ui-avatars.com/api/?name=${encodeURIComponent(item.name)}&background=0c7cdb&color=ffffff&bold=true`;
       return `
         <article class="testimonial-card">
-          <div class="testimonial-stars" aria-label="${rating} out of 5 stars">${renderStars(rating)}</div>
+          <div class="testimonial-head">
+            <img class="testimonial-avatar" src="${avatarUrl}" alt="${escapeHtml(item.name)} profile thumbnail" loading="lazy">
+            <div class="testimonial-stars" aria-label="${rating} out of 5 stars">${renderStars(rating)}</div>
+          </div>
           <p class="testimonial-quote">“${escapeHtml(item.quote)}”</p>
           <p class="testimonial-meta"><strong>${escapeHtml(item.name)}</strong> · ${escapeHtml(item.trip)}</p>
         </article>
@@ -488,9 +551,12 @@ function initLoginForm() {
       return;
     }
 
-    message.textContent = "Demo login successful — no server session created.";
+    setAuthState(email);
+    message.textContent = "Authentication successful. Redirecting to home...";
     message.style.color = "#16a34a";
-    form.reset();
+    window.setTimeout(() => {
+      window.location.href = "index.html";
+    }, 650);
   });
 }
 
@@ -546,9 +612,18 @@ function initSignupForm() {
       return;
     }
 
-    message.textContent = "Account pseudo-created — data stays in your browser only.";
+    localStorage.setItem(
+      "wandervistaRegisteredUser",
+      JSON.stringify({
+        name,
+        email
+      })
+    );
+    message.textContent = "Account created. Redirecting to login for authentication...";
     message.style.color = "#16a34a";
-    form.reset();
+    window.setTimeout(() => {
+      window.location.href = "login.html";
+    }, 800);
   });
 }
 
@@ -633,6 +708,7 @@ if (contactForm) {
   });
 }
 
+initAuthGate();
 initScrollProgress();
 initHeaderScrollState();
 initBackToTop();

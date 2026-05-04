@@ -618,6 +618,21 @@ form,
   box-shadow: var(--shadow-md);
 }
 
+.testimonial-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.testimonial-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  background: var(--bg);
+}
+
 .testimonial-stars {
   letter-spacing: 0.08em;
   color: #f59e0b;
@@ -640,6 +655,15 @@ form,
   margin: 0 0 0.75rem;
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+.trip-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: -0.15rem 0 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
 }
 
 .breadcrumb {
@@ -771,6 +795,16 @@ select:focus-visible {
 
 .package-hero {
   margin-bottom: 1rem;
+}
+
+.package-hero-thumb {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .package-tag {
